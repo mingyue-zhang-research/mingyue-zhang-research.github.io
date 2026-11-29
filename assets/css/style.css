@@ -604,17 +604,23 @@ body.page-figure { --maxw: 1600px; }
    55 px gap from the trip cards to "Talks and Presentations" (like the Home sections; was 8 + 56 = 64). */
 body.page-travel .page-head + .section { padding: 40px 0 0; }
 body.page-travel #talks { padding-top: 55px; }
+/* Trip cards (user, 11-28, option 1 of review/trip_cards/trip_card_options_BD.png): date; short name and year as
+   the heading (serif, teal); full name; city with a pin at the bottom. The card is a flex column, so the cities line
+   up at the bottom of every card in a row. */
 .trip {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
   overflow: hidden; box-shadow: var(--shadow); transition: box-shadow 0.25s, transform 0.25s;
+  display: flex; flex-direction: column;
 }
 .trip:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
 .trip img, .trip .ph { aspect-ratio: 4 / 3; width: 100%; object-fit: cover; border-radius: 0; border: 0; border-bottom: 1px solid var(--line); }
-.trip-body { padding: 14px 18px 18px; }
+.trip-body { padding: 14px 18px 18px; flex: 1; display: flex; flex-direction: column; }
 .trip-when { font-size: 12.5px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin: 0 0 2px; }
-.trip-place { font-family: var(--font-serif); font-size: 20px; font-weight: 500; color: var(--heading); margin: 0 0 4px; }
+.trip-place { font-family: var(--font-serif); font-size: 20px; font-weight: 500; color: var(--heading); margin: 0 0 4px; }   /* no longer used by the cards (city moved to .trip-city, 11-28) */
 .trip-note { font-size: 14.5px; margin: 0; }
-.trip-short { font-size: 15px; font-weight: 600; color: var(--head-talk); margin: 0 0 2px; }   /* short name + year, above the full name; teal so it differs from the dark place name (user, 11-26) */
+.trip-short { font-family: var(--font-serif); font-size: 21px; font-weight: 600; color: var(--head-talk); line-height: 1.25; margin: 0 0 3px; }
+.trip-city { display: flex; align-items: center; gap: 5px; font-size: 13.5px; color: var(--muted); margin: auto 0 0; padding-top: 8px; }
+.trip-city svg { width: 14px; height: 14px; flex: none; }
 .leaflet-popup-content { font-family: var(--font-sans); font-size: 13.5px; line-height: 1.5; }
 .leaflet-popup-content strong { color: #2a2f35; }
 
